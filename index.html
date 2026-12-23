@@ -4,11 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Denny Yusuf</title>
-  <meta name="description" content="Product manager based in Jakarta. Currently at Cinch. Previously Head of Product at CloudEats and Kitabisa.">
+  <meta name="description" content="Product maker in Jakarta: product background, and I code what I build. Currently at Cinch. Previously Head of Product at CloudEats and Kitabisa.">
 
   <!-- Open Graph -->
   <meta property="og:title" content="Denny Yusuf">
-  <meta property="og:description" content="Product manager based in Jakarta. Currently at Cinch. Previously Head of Product at CloudEats and Kitabisa.">
+  <meta property="og:description" content="Product maker in Jakarta: product background, and I code what I build. Currently at Cinch. Previously Head of Product at CloudEats and Kitabisa.">
   <meta property="og:image" content="https://dennyyus.github.io/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -19,7 +19,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@dennyyus">
   <meta name="twitter:title" content="Denny Yusuf">
-  <meta name="twitter:description" content="Product manager based in Jakarta. Currently at Cinch. Previously Head of Product at CloudEats and Kitabisa.">
+  <meta name="twitter:description" content="Product maker in Jakarta: product background, and I code what I build. Currently at Cinch. Previously Head of Product at CloudEats and Kitabisa.">
   <meta name="twitter:image" content="https://dennyyus.github.io/og.png">
 
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -37,9 +37,9 @@
     </header>
 
     <section class="bio">
-      <p>I'm a product manager based in Jakarta, Indonesia, currently at <a href="https://cinch.sg" target="_blank" rel="noopener">Cinch</a>.</p>
+      <p>I'm a product maker based in Jakarta, Indonesia: I work out what's worth building, then code it myself. I'm currently at <a href="https://cinch.sg" target="_blank" rel="noopener">Cinch</a>.</p>
 
-      <p>I started as an engineer (CS degree, full-stack) before moving into product. The things I care most about are product sense and product strategy. Lately, I've been exploring how AI changes both.</p>
+      <p>I started as an engineer (CS degree, full-stack), then spent years leading product. Now I'm moving from managing products to making them, and I'm coding again. I care most about product sense and product strategy, and I'm exploring how AI changes both.</p>
 
       <p>Before Cinch, I was Head of Product at <a href="https://www.cloudeats.com" target="_blank" rel="noopener">CloudEats</a> and at Kitabisa, where I led a 60-person EPD team to the company's first profitable year. I also consult for <a href="https://www.launchgood.com" target="_blank" rel="noopener">LaunchGood</a>.</p>
 
@@ -60,14 +60,27 @@
         </dl>
       </article>
 
-      <h2>Things I built</h2>
+      <div class="cards-head">
+        <h2>Things I built</h2>
+        <div class="cards-nav" hidden>
+          <button type="button" data-dir="-1" aria-label="Previous projects">←</button>
+          <button type="button" data-dir="1" aria-label="Next projects">→</button>
+        </div>
+      </div>
       <ul class="cards">
-        <li class="card card-wide">
+        <li class="card">
           <a class="card-link" href="https://sarahpokelearning.netlify.app" target="_blank" rel="noopener">
-            <img src="images/sarah-poke-learning.webp" width="1200" height="750" alt="A pixel-art town with a player character standing near Mewtwo" loading="lazy">
+            <img src="images/sarah-poke-learning.webp" width="800" height="500" alt="A pixel-art town with a player character standing near Mewtwo" loading="lazy">
             <span class="card-title">Sarah Poke Learning</span>
           </a>
-          <p class="proj-desc">A Pokémon FireRed-style game I made for my daughter to learn numbers, the alphabet, and hijaiyah. Answering a question correctly is how you catch a Pokémon, and there is no way to lose.</p>
+          <p class="proj-desc">A Pokémon FireRed-style game I made for my daughter to learn numbers, the alphabet, and hijaiyah.</p>
+        </li>
+        <li class="card">
+          <a class="card-link" href="https://seerahdailysummarizer.netlify.app/" target="_blank" rel="noopener">
+            <img src="images/seerah-daily-summarizer.webp" width="800" height="500" alt="A sign-up form titled Daily Seerah Summary" loading="lazy">
+            <span class="card-title">Seerah Daily Summarizer</span>
+          </a>
+          <p class="proj-desc">Daily AI-generated email summaries of Shaykh Yasir Qadhi's 104-lecture Seerah series.</p>
         </li>
         <li class="card">
           <a class="card-link" href="https://champlab.dennyyus.workers.dev/" target="_blank" rel="noopener">
@@ -83,24 +96,26 @@
           </a>
           <p class="proj-desc">An interactive map and timeline through the life of the Prophet.</p>
         </li>
-      </ul>
-
-      <ul class="proj-list">
-        <li>
-          <a href="https://seerahdailysummarizer.netlify.app/" target="_blank" rel="noopener">Seerah Daily Summarizer</a>
-          <span class="proj-desc">Daily AI-generated email summaries of Shaykh Yasir Qadhi's 104-lecture Seerah series</span>
+        <li class="card">
+          <a class="card-link" href="https://pokevaders.netlify.app" target="_blank" rel="noopener">
+            <img src="images/pokevaders.webp" width="800" height="500" alt="The Pokévaders start screen with three starter Pokémon" loading="lazy">
+            <span class="card-title">Pokevaders</span>
+          </a>
+          <p class="proj-desc">A fan-made Pokémon take on Space Invaders, playable on phone or desktop.</p>
         </li>
-        <li>
-          <a href="https://pokevaders.netlify.app" target="_blank" rel="noopener">Pokevaders</a>
-          <span class="proj-desc">Fan-made Pokémon Space Invaders</span>
+        <li class="card">
+          <a class="card-link" href="https://github.com/dennyyus/skills" target="_blank" rel="noopener">
+            <img src="images/claude-skills.webp" width="800" height="500" alt="The GitHub file list of the skills repository" loading="lazy">
+            <span class="card-title">Claude Skills</span>
+          </a>
+          <p class="proj-desc">Custom Claude Code skills for product strategy, problem validation, and judgment.</p>
         </li>
-        <li>
-          <a href="https://github.com/dennyyus/skills" target="_blank" rel="noopener">Claude Skills</a>
-          <span class="proj-desc">Custom skills for Claude Code</span>
-        </li>
-        <li>
-          <a href="https://github.com/dennyyus/local-kanban" target="_blank" rel="noopener">Local Kanban</a>
-          <span class="proj-desc">Single-file local Kanban board, no server, no login</span>
+        <li class="card">
+          <a class="card-link" href="https://github.com/dennyyus/local-kanban" target="_blank" rel="noopener">
+            <img src="images/local-kanban.webp" width="800" height="500" alt="A Kanban board with To Do, Doing, and Done columns" loading="lazy">
+            <span class="card-title">Local Kanban</span>
+          </a>
+          <p class="proj-desc">A Kanban board in a single file that runs in your browser, with no server or login.</p>
         </li>
       </ul>
     </section>

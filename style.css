@@ -161,22 +161,6 @@ a:hover {
 }
 
 /* ===== Projects ===== */
-.proj-list {
-  list-style: none;
-}
-
-.proj-list li {
-  display: flex;
-  flex-direction: column;
-  gap: 1px;
-  padding: 5px 0;
-}
-
-.proj-list a {
-  font-size: 1rem;
-  font-weight: 400;
-}
-
 .proj-desc {
   font-size: 0.875rem;
   color: var(--color-text-secondary);
@@ -215,14 +199,49 @@ a:hover {
 
 .cards {
   list-style: none;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 28px 20px;
-  margin-bottom: 24px;
+  display: flex;
+  gap: 16px;
+  margin-bottom: 20px;
+  padding-bottom: 8px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
 }
 
-.card-wide {
-  grid-column: 1 / -1;
+.cards::-webkit-scrollbar {
+  display: none;
+}
+
+.card {
+  flex: 0 0 260px;
+  scroll-snap-align: start;
+}
+
+.cards-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.projects .cards-head h2 {
+  margin-bottom: 0;
+}
+
+.cards-nav button {
+  width: 36px;
+  height: 36px;
+  font: inherit;
+  color: var(--color-text);
+  background: none;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.cards-nav button:disabled {
+  opacity: 0.35;
+  cursor: default;
 }
 
 .card-link {
@@ -241,20 +260,17 @@ a:hover {
 
 /* ===== Hover fade ===== */
 .writing-list li,
-.exp-list li,
-.proj-list li {
+.exp-list li {
   transition: opacity 0.15s ease;
 }
 
 .writing-list:hover li,
-.exp-list:hover li,
-.proj-list:hover li {
+.exp-list:hover li {
   opacity: 0.45;
 }
 
 .writing-list li:hover,
-.exp-list li:hover,
-.proj-list li:hover {
+.exp-list li:hover {
   opacity: 1;
 }
 
@@ -290,10 +306,6 @@ a:hover {
 
   .exp-date {
     min-width: unset;
-  }
-
-  .cards {
-    grid-template-columns: 1fr;
   }
 
 }
