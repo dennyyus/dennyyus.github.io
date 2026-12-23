@@ -43,7 +43,7 @@ for(let j=-4;j<=15;j++)for(let i=-1;i<=16;i++){
 let v=at(i,j);
 if(v==='.'){if([at(i-1,j),at(i+1,j),at(i,j-1),at(i,j+1)].every(n=>n==='.'))continue;v='k'}
 else if(v==='e'){const top=at(i,j+1)==='e';if(mood==='blink'&&top||mood==='proud'&&!top)v='S'}
-else if(mood==='proud'&&j===6&&(i===7||i===8))v='n';
+if(mood==='proud'&&i>5&&i<11){if(step%6<3){if(j===5)v='w';if(j===6)v=i===6||i===10?'n':'R'}else if(j===6)v='w'}
 pen.fillStyle=hue[v];pen.fillRect(ox+(flip?15-i:i),oy+j,1,1)}
 };
 const roomy=()=>width()>=34;
@@ -59,7 +59,8 @@ const paint=()=>{
 const w=width();if(stage.width!==w||stage.height!==24){stage.width=w;stage.height=24}
 pen.clearRect(0,0,w,24);
 if(built||busy)drawHouse();
-const up=hop>=0&&hop<6?[2,4,5,4,2,0][hop]:0,swing=busy&&step%6<3,done=built===3&&!busy&&rest;
+const up=hop>=0&&hop<6?[2,4,5,4,2,0][hop]:0,swing=busy&&step%6<3,done=built===3&&!busy&&rest>0;
+if(done&&!calm.matches)for(let i=0;i<14;i++){pen.fillStyle=['#f7c948','#f08a3c','#d9628a','#3fa7a0'][i%4];pen.fillRect(x-3+(i*11)%38,(Math.floor(step/2)+i*5)%22,1,1)}
 sprite(party.tala,x+1,8-up,!rest&&!up&&step%4<2,dir<0,done?'proud':step%26<1?'blink':'',swing);
 };
 const end=()=>Math.max(0,width()-GAP+3-(roomy()?15:0));
@@ -67,7 +68,7 @@ const move=()=>{
 step++;hop++;
 if(rest){
 rest--;
-if(busy&&rest%12===0&&++built===3){busy=false;hop=-3;rest=34}
+if(busy&&rest%12===0&&++built===3){busy=false;hop=-3;rest=46}
 if(!rest)dir=-dir}
 else if(hop>10){
 x+=dir;
