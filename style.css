@@ -11,8 +11,7 @@ b,.name{font-weight:500}
 ul{list-style:none}section>ul:not(.cards){margin-top:-3px}
 header{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:1px solid var(--line);margin-bottom:36px}
 h1{padding-bottom:10px}
-.peek{height:72px;overflow:hidden;margin-right:16px}
-.peek canvas{display:block;height:72px;width:auto;image-rendering:pixelated}
+#stage{flex:1;min-width:0;height:96px;margin-left:16px;image-rendering:pixelated;cursor:pointer}
 section{display:grid;grid-template-columns:96px minmax(0,1fr);gap:0 16px;margin-bottom:36px}
 .about p+p{margin-top:10px}
 .row{display:flex;justify-content:space-between;gap:20px;padding:3px 0}
@@ -28,11 +27,6 @@ button:disabled{opacity:.35;cursor:default}
 .cards img{display:block;width:100%;height:auto;aspect-ratio:8/5;border:1px solid var(--line);border-radius:8px;margin-bottom:10px}
 .cards p{color:var(--soft)}
 footer{border-top:1px solid var(--line);padding-top:14px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-@media(prefers-reduced-motion:no-preference){
-.peek canvas{animation:peek 8s ease-in-out infinite}
-.peek:hover canvas{animation:none}
-@keyframes peek{0%,4%,96%,100%{transform:translateY(74px)}10%,18%{transform:translateY(40px)}24%,90%{transform:translateY(0)}}
-}
 @media(max-width:560px){
 main{padding-top:32px}
 section{grid-template-columns:minmax(0,1fr);gap:8px}

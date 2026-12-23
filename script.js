@@ -7,75 +7,75 @@ prev.onclick=()=>go(-1);next.onclick=()=>go(1);
 cards.addEventListener('scroll',sync,{passive:true});addEventListener('resize',sync);sync();
 const tick=()=>{$('clock').textContent=new Date().toLocaleTimeString('en-US',{timeZone:'Asia/Jakarta',hour:'numeric',minute:'2-digit'}).toLowerCase()+' in Jakarta'};
 tick();setInterval(tick,15000);
-// Original characters. Each letter is one pixel, coloured from pal
-const pal={"k": "#231a18", "e": "#231a18", "v": "#d9cfc6", "C": "#fff3e2", "n": "#6b3f2a", "P": "#e8836b", "p": "#c5604b", "i": "#f9b9a5", "m": "#8f3526", "D": "#f1d9bd", "Y": "#f7c948", "g": "#8a94a3", "T": "#3fa7a0", "t": "#2b7d78", "E": "#c8fff4", "O": "#f08a3c", "w": "#fff3e2", "c": "#ffffff", "L": "#5a9e57"};
-const art={
-kopi:[
-'....................',
-'.......v....v.......',
-'......v......v......',
-'.......v....v.......',
-'....................',
-'...CCCCCCCCCCCCCC...',
-'...CnnnnnnnnnnnnC...',
-'...CCCCCCCCCCCCCC...',
-'...PPPPPPPPPPPPPPPPP',
-'...PPPePPPPPPePPP..P',
-'...PPPePPPPPPePPP..P',
-'...PPiPPPmmPPPiPPPPP',
-'...pPPPPPPPPPPPPp...',
-'....pPPPPPPPPPPp....',
-'.....pppppppppp.....',
-'..DDDDDDDDDDDDDDDD..'],
-patch:[
-'.........YY.........',
-'.........gg.........',
-'....TTTTTTTTTTTT....',
-'...TTTTTTTTTTTTTT...',
-'...TkkkkkkkkkkkkT...',
-'...TkkEkkkkkkEkkT...',
-'...TkkEkkkkkkEkkT...',
-'...TkkkkkkkkkkkkT...',
-'...TTTTTTTTTTTTTT...',
-'....tttttttttttt....',
-'......gggggggg......',
-'...OOOOOOOOOOOOOO...',
-'.OOOOOOwwOOwwOOOOOO.',
-'.gOOOOOwwOOwwOOOOOg.',
-'.gOOOOOOOOOOOOOOOOg.',
-'...OOOOOOOOOOOOOO...'],
-melati:[
-'......cccccccc......',
-'...cc.cccccccc.cc...',
-'..cccccccccccccccc..',
-'..ccccYYYYYYYYcccc..',
-'...ccYYYYYYYYYYcc...',
-'.cccYYYYYYYYYYYYccc.',
-'ccccYYeYYYYYYeYYcccc',
-'ccccYYeYYYYYYeYYcccc',
-'.cccYYYYYmmYYYYYccc.',
-'..ccYYYYYYYYYYYYcc..',
-'..cccYYYYYYYYYYccc..',
-'...cccccccccccccc...',
-'....cc..LLLL..cc....',
-'..LLL...LLLL...LLL..',
-'...LLLL.LLLL.LLLL...',
-'.....LLLLLLLLLL.....']};
-const names=Object.keys(art);
-let mon='kopi';
-const draw=shut=>{
-const g=art[mon],w=g[0].length,c=$('mon'),x=c.getContext('2d'),at=(i,j)=>(g[j]||'')[i]||'.';
-c.width=w+2;c.height=g.length+2;
-const eye=v=>'eE'.includes(v);
-for(let j=-1;j<=g.length;j++)for(let i=-1;i<=w;i++){
+// Tala the builder, an original character. 13 body rows, then two pairs of leg rows
+const hue={"k": "#231a18", "e": "#231a18", "T": "#2f8f83", "S": "#e9b48a", "O": "#f08a3c", "C": "#fff3e2", "Y": "#f7c948", "N": "#5a4a78", "n": "#6b3f2a", "g": "#8a94a3", "P": "#d9628a", "i": "#f7a8bd", "c": "#fff3e2", "B": "#9a6a45", "D": "#6f4930", "w": "#ffffff", "t": "#4a4458", "E": "#8ff0dc"};
+const party={
+tala:[
+'.....TTTT.......',
+'....TTTTTT......',
+'...TTTTTTTT.....',
+'...TTTSSSST.....',
+'...TTSSeSeS.....',
+'...TTSSeSeS.....',
+'...TTSSSSSS.ggg.',
+'....OOOOOO..ggg.',
+'..OOOOOOOO...n..',
+'.OO.CCCCCC...n..',
+'....CCCCCCCSSn..',
+'....CCYYCC...n..',
+'....CCCCCC......',
+'....NN..NN......',
+'...nnn..nnn.....',
+'.....NNNN.......',
+'.....nnnnn......']};
+hue.R="#c9503f";
+// Built bottom up, a different one each trip: house, lighthouse, rocket
+const builds=[
+['....RRRR....','...RRRRRR...','..RRRRRRRR..','.RRRRRRRRRR.','RRRRRRRRRRRR','.CCCCCCCCCC.','.CEECCCCEEC.','.CEECCCCEEC.','.CCCCnnCCCC.','.CCCnnnnCCC.','.CCCnnnnCCC.','.CCCnnYnCCC.','.CCCnnnnCCC.'],
+['....RRRR....','...RRRRRR...','...kYYYYk...','...kYYYYk...','..CCCCCCCC..','...RRRRRR...','...RRRRRR...','...CCCCCC...','...CCCCCC...','..RRRRRRRR..','..RRRRRRRR..','..CCCnnCCC..','..CCCnnCCC..'],
+['.....RR.....','....RRRR....','...RRRRRR...','...CCCCCC...','...CCEECC...','...CCEECC...','...CCCCCC...','...CCCCCC...','..TCCCCCCT..','.TTCCCCCCTT.','.TTCCCCCCTT.','.TT.gggg.TT.','....OYYO....']];
+const PX=4,GAP=21,stage=$('stage'),pen=stage.getContext('2d');
+let x=0,dir=1,rest=0,step=0,hop=99,built=0,busy=false,which=0;
+const width=()=>Math.floor(stage.clientWidth/PX);
+const sprite=(g,ox,oy,legs,flip,mood,swing)=>{
+const rows=[...g.slice(0,13),...g.slice(legs?15:13,legs?17:15)],at=(i,j)=>{if(swing&&i>10&&j<12){const v=(rows[j+3]||'')[i];return j+3>5&&j+3<12&&v||'.'}return (rows[j]||'')[i]||'.'};
+for(let j=-4;j<=15;j++)for(let i=-1;i<=16;i++){
 let v=at(i,j);
 if(v==='.'){if([at(i-1,j),at(i+1,j),at(i,j-1),at(i,j+1)].every(n=>n==='.'))continue;v='k'}
-else if(shut&&eye(v)&&eye(at(i,j+1)))v=at(i-1,j);
-x.fillStyle=pal[v];x.fillRect(i+1,j+1,1,1)}
+else if(v==='e'){const top=at(i,j+1)==='e';if(mood==='blink'&&top||mood==='proud'&&!top)v='S'}
+else if(mood==='proud'&&j===6&&(i===7||i===8))v='n';
+pen.fillStyle=hue[v];pen.fillRect(ox+(flip?15-i:i),oy+j,1,1)}
 };
-const show=m=>{mon=m;$('peek').setAttribute('aria-label',m[0].toUpperCase()+m.slice(1)+' popping out of the line');draw(0)};
-// Swap while the character is hidden below the line
-$('mon').addEventListener('animationiteration',()=>{show(names[(names.indexOf(mon)+1)%names.length])});
-show(mon);
-if(!calm.matches)setInterval(()=>{draw(1);setTimeout(draw,160,0)},2600);
+const roomy=()=>width()>=34;
+const drawHouse=()=>{
+const top=13-[0,4,8,13][built],at=(i,j)=>j<top?'.':(builds[which][j]||'')[i]||'.',ox=width()-13;
+for(let j=-1;j<=13;j++)for(let i=-1;i<=12;i++){
+let v=at(i,j);
+if(v==='.'){if([at(i-1,j),at(i+1,j),at(i,j-1),at(i,j+1)].every(n=>n==='.'))continue;v='k'}
+pen.fillStyle=hue[v];pen.fillRect(ox+i,10+j,1,1)}
+if(busy&&step%6>2){pen.fillStyle=hue.Y;for(const [a,b] of [[1,-3],[4,-5],[7,-3]])pen.fillRect(ox+a,10+top+b,1,1)}
+};
+const paint=()=>{
+const w=width();if(stage.width!==w||stage.height!==24){stage.width=w;stage.height=24}
+pen.clearRect(0,0,w,24);
+if(built||busy)drawHouse();
+const up=hop>=0&&hop<6?[2,4,5,4,2,0][hop]:0,swing=busy&&step%6<3,done=built===3&&!busy&&rest;
+sprite(party.tala,x+1,8-up,!rest&&!up&&step%4<2,dir<0,done?'proud':step%26<1?'blink':'',swing);
+};
+const end=()=>Math.max(0,width()-GAP+3-(roomy()?15:0));
+const move=()=>{
+step++;hop++;
+if(rest){
+rest--;
+if(busy&&rest%12===0&&++built===3){busy=false;hop=-3;rest=34}
+if(!rest)dir=-dir}
+else if(hop>10){
+x+=dir;
+if(x>=end()&&dir>0){x=end();if(roomy()){which=(which+1)%builds.length;built=0;busy=true;rest=47}else{rest=28;hop=-6}}
+else if(x<=0&&dir<0){x=0;rest=28;hop=-6;built=0}}
+paint()};
+stage.onclick=()=>{hop=0;if(calm.matches)return;paint()};
+x=end();rest=1e9;built=roomy()?3:0;paint();
+if(!calm.matches){x=0;rest=0;built=0;which=builds.length-1;setInterval(()=>{move()},130)}
+addEventListener('resize',()=>{x=Math.min(x,end());paint()});
 }
