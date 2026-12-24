@@ -6,9 +6,9 @@ h1,h2{font-size:inherit;font-weight:500}
 h2,.soft,.when,footer{color:var(--soft);font-weight:400}
 a{color:inherit;text-decoration:none}
 a:hover b,a:hover .name{text-decoration:underline;text-underline-offset:3px}
-a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:4px}
+a:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:4px}
 b,.name{font-weight:500}
-ul{list-style:none}section>ul:not(.cards){margin-top:-3px}
+ul{list-style:none}section>ul{margin-top:-3px}
 header{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:1px solid var(--line);margin-bottom:36px}
 h1{padding-bottom:10px}
 #stage{flex:1;min-width:0;height:96px;margin-left:16px;image-rendering:pixelated;cursor:pointer}
@@ -18,20 +18,10 @@ section{display:grid;grid-template-columns:96px minmax(0,1fr);gap:0 16px;margin-
 .when{white-space:nowrap;font-variant-numeric:tabular-nums}
 .sub{position:relative;padding-left:20px}
 .sub::before{content:'';position:absolute;left:3px;top:3px;width:9px;height:11px;border:solid #b9b1a9;border-width:0 0 1px 1px}
-.nav{display:flex;gap:6px;margin-top:10px}
-button{width:36px;height:36px;font:inherit;color:var(--ink);background:none;border:1px solid var(--line);border-radius:50%;cursor:pointer}
-button:disabled{opacity:.35;cursor:default}
-.cards{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-top:4px}
-.cards::-webkit-scrollbar{display:none}
-.cards li{flex:0 0 244px;scroll-snap-align:start}
-.cards img{display:block;width:100%;height:auto;aspect-ratio:8/5;border:1px solid var(--line);border-radius:8px;margin-bottom:10px}
-.cards p{color:var(--soft)}
 footer{border-top:1px solid var(--line);padding-top:14px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 @media(max-width:560px){
 main{padding-top:32px}
 section{grid-template-columns:minmax(0,1fr);gap:8px}
 .name+.soft{display:block}
 .comma{display:none}
-.head{display:flex;justify-content:space-between;align-items:center}
-.nav{margin:0}
 }

@@ -1,10 +1,6 @@
 {
-const $=i=>document.getElementById(i),cards=$('cards'),prev=$('prev'),next=$('next');
+const $=i=>document.getElementById(i);
 const calm=matchMedia('(prefers-reduced-motion: reduce)');
-const sync=()=>{const max=cards.scrollWidth-cards.clientWidth;prev.disabled=cards.scrollLeft<=1;next.disabled=cards.scrollLeft>=max-1};
-const go=d=>{const w=cards.children[1].offsetLeft-cards.children[0].offsetLeft;cards.scrollBy({left:d*w*Math.max(1,Math.floor(cards.clientWidth/w)),behavior:calm.matches?'auto':'smooth'})};
-prev.onclick=()=>go(-1);next.onclick=()=>go(1);
-cards.addEventListener('scroll',sync,{passive:true});addEventListener('resize',sync);sync();
 const tick=()=>{$('clock').textContent=new Date().toLocaleTimeString('en-US',{timeZone:'Asia/Jakarta',hour:'numeric',minute:'2-digit'}).toLowerCase()+' in Jakarta'};
 tick();setInterval(tick,15000);
 // Tala the builder, an original character. 13 body rows, then two pairs of leg rows
